@@ -1,0 +1,20 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "9000:9000"
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    environment:
+      SERVER_HOST: server
+      SERVER_PORT: 9000
+      NAME: Alice
+    depends_on:
+      - server
+    stdin_open: true   # keep stdin open for interactive input
+    tty: true

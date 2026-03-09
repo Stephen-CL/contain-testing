@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package messaging;
+
+// A general-purpose chat message
+message ChatMessage {
+    string sender    = 1;
+    string content   = 2;
+    int64  timestamp = 3;
+    MessageType type = 4;
+}
+
+enum MessageType {
+    TEXT  = 0;
+    JOIN  = 1;
+    LEAVE = 2;
+    PING  = 3;
+}
+
+// Server acknowledgement
+message Ack {
+    bool   success   = 1;
+    string message   = 2;
+    int64  timestamp = 3;
+}
